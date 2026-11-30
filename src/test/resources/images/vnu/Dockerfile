@@ -8,4 +8,4 @@
 # Version when pinned: the Nu Html Checker 26.11.20 (git revision c2805af), as reported by the pinned image.
 # The image labels no version and the project publishes only latest, so the digest is the pin; when
 # Dependabot moves it, refresh this note (docker run --rm <image> java -jar /vnu.jar --version).
-FROM ghcr.io/validator/validator:latest@sha256:f10441aee7dcea043d2153b0a8bbce13dafeafc8a3680b69b88b83ba5b9880f5
+FROM ghcr.io/validator/validator:latest@sha256:2dd4135ca29ec0ebf40d8cc34041214f43a516396384283ea92c98e67a3cd5e2
