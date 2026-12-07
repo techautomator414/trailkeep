@@ -13,7 +13,7 @@ name: trailkeep
 
 services:
   postgres:
-    image: postgres:16-alpine@sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     environment:
       POSTGRES_DB: trailkeep
       POSTGRES_USER: trailkeep
@@ -32,7 +32,7 @@ services:
 
   keycloak:
     # Same image as KeycloakLoginIT. Imports deploy/local/keycloak/trailkeep-dev-realm.json on first start.
-    image: keycloak/keycloak:26.8.2-2@sha256:c68e286cacd87b942ac1939a0a1481461109d6acd3a57dc496969a319a76bbf0
+    image: keycloak/keycloak:26.8.2-3@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
     command: ["start-dev", "--http-port=8180", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -48,7 +48,7 @@ services:
   mailpit:
     # Same image as MailpitDispatchIT, pinned by digest. A local mail catcher: it accepts every message and delivers
     # none, so the outbox dispatcher can be watched end to end (WP-17). Both ports on loopback only.
-    image: axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
     ports:
       - "127.0.0.1:1025:1025"
       - "127.0.0.1:8025:8025"
@@ -57,7 +57,7 @@ services:
     # DEV-ONLY, one-shot: a throwaway CA and a server certificate for localhost, generated on first start into the
     # git-ignored .local/clamd-tls/ and reused after that (delete the directory to issue new ones). The CA key is
     # deleted once it has signed. application-local.yml trusts ca.crt; nothing here is ever used outside this machine.
-    image: alpine/openssl:3.5.8@sha256:3f25da71f70eba788067daac3f3df03bd1de7a7c52ed89fa93b94ad2c92d986b
+    image: alpine/openssl:3.5.9@sha256:b5d60ce9b9a318fa4efda9b0cd2111fa1e536342072885e8e2ce37c40f653ed9
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
@@ -80,7 +80,7 @@ services:
     # /init, which would wait for a unix socket this config deliberately lacks and exit after 30 minutes. So freshclam
     # does not run on start: the signatures are the ones baked into the image tag. Only the TLS sidecar's port is
     # published: clamd's own 3310 stays inside this service's network namespace, on 127.0.0.1.
-    image: clamav/clamav:1.5.4@sha256:7054e3f34308c384ea43cd786ea17abf899bd44af40af9f1b099853d7a5c214e
+    image: clamav/clamav:1.5.5@sha256:cc5dfc094ba3afcec914ce00a860e9263d24ac6625131fc69c943cdd2bae5f56
     command: ["clamd", "--foreground=true"]
     ports:
       - "127.0.0.1:3311:3311"
