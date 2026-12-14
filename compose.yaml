@@ -32,7 +32,7 @@ services:
 
   keycloak:
     # Same image as KeycloakLoginIT. Imports deploy/local/keycloak/trailkeep-dev-realm.json on first start.
-    image: keycloak/keycloak:26.8.2-2@sha256:c68e286cacd87b942ac1939a0a1481461109d6acd3a57dc496969a319a76bbf0
+    image: keycloak/keycloak:26.8.2-4@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43
     command: ["start-dev", "--http-port=8180", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -48,7 +48,7 @@ services:
   mailpit:
     # Same image as MailpitDispatchIT, pinned by digest. A local mail catcher: it accepts every message and delivers
     # none, so the outbox dispatcher can be watched end to end (WP-17). Both ports on loopback only.
-    image: axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce
+    image: axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
     ports:
       - "127.0.0.1:1025:1025"
       - "127.0.0.1:8025:8025"
@@ -57,7 +57,7 @@ services:
     # DEV-ONLY, one-shot: a throwaway CA and a server certificate for localhost, generated on first start into the
     # git-ignored .local/clamd-tls/ and reused after that (delete the directory to issue new ones). The CA key is
     # deleted once it has signed. application-local.yml trusts ca.crt; nothing here is ever used outside this machine.
-    image: alpine/openssl:3.5.8@sha256:3f25da71f70eba788067daac3f3df03bd1de7a7c52ed89fa93b94ad2c92d986b
+    image: alpine/openssl:3.5.9@sha256:b5d60ce9b9a318fa4efda9b0cd2111fa1e536342072885e8e2ce37c40f653ed9
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
