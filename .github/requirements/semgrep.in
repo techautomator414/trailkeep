@@ -6,4 +6,4 @@
 #     --generate-hashes --python-version 3.13 --python-platform linux --no-header \
 #     -o .github/requirements/semgrep.txt
 # semgrep-overrides.in lifts transitive pins that carry open security alerts.
-semgrep==1.183.0
+semgrep==1.189.0
