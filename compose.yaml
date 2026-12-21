@@ -32,7 +32,7 @@ services:
 
   keycloak:
     # Same image as KeycloakLoginIT. Imports deploy/local/keycloak/trailkeep-dev-realm.json on first start.
-    image: keycloak/keycloak:26.8.2-2@sha256:c68e286cacd87b942ac1939a0a1481461109d6acd3a57dc496969a319a76bbf0
+    image: keycloak/keycloak:26.8.2-5@sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406
     command: ["start-dev", "--http-port=8180", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -48,7 +48,7 @@ services:
   mailpit:
     # Same image as MailpitDispatchIT, pinned by digest. A local mail catcher: it accepts every message and delivers
     # none, so the outbox dispatcher can be watched end to end (WP-17). Both ports on loopback only.
-    image: axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     ports:
       - "127.0.0.1:1025:1025"
       - "127.0.0.1:8025:8025"
@@ -57,7 +57,7 @@ services:
     # DEV-ONLY, one-shot: a throwaway CA and a server certificate for localhost, generated on first start into the
     # git-ignored .local/clamd-tls/ and reused after that (delete the directory to issue new ones). The CA key is
     # deleted once it has signed. application-local.yml trusts ca.crt; nothing here is ever used outside this machine.
-    image: alpine/openssl:3.5.8@sha256:3f25da71f70eba788067daac3f3df03bd1de7a7c52ed89fa93b94ad2c92d986b
+    image: alpine/openssl:3.5.9@sha256:b5d60ce9b9a318fa4efda9b0cd2111fa1e536342072885e8e2ce37c40f653ed9
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
@@ -80,7 +80,7 @@ services:
     # /init, which would wait for a unix socket this config deliberately lacks and exit after 30 minutes. So freshclam
     # does not run on start: the signatures are the ones baked into the image tag. Only the TLS sidecar's port is
     # published: clamd's own 3310 stays inside this service's network namespace, on 127.0.0.1.
-    image: clamav/clamav:1.5.4@sha256:7054e3f34308c384ea43cd786ea17abf899bd44af40af9f1b099853d7a5c214e
+    image: clamav/clamav:1.5.5@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
     command: ["clamd", "--foreground=true"]
     ports:
       - "127.0.0.1:3311:3311"
@@ -96,7 +96,7 @@ services:
   clamav-tls:
     # The TLS sidecar (ADR-0012), sharing clamav's network namespace as it does in the pod: TLS on 3311, forwarded to
     # clamd on 127.0.0.1:3310. Server-authenticated only (mTLS is optional and not used).
-    image: ghostunnel/ghostunnel:v1.11.5@sha256:65c4e34ec0ee0f30ea1f72b7411ec70a91c32fc50f067a8466ad2adb1e7420f2
+    image: ghostunnel/ghostunnel:v1.12.0@sha256:c9d3a309429765bf6259ea292049065987ed25d65de7b2fcad31580ce5b5e6dd
     network_mode: "service:clamav"
     depends_on:
       clamav-tls-init:
